@@ -81,7 +81,7 @@ export default function CtaStarfall({
         if (s.x < 0) s.x = w;
         const a = 0.45 + Math.sin(s.tw) * 0.35;
         if (s.bubble) {
-          ctx.strokeStyle = `rgba(255,184,219,${a * 0.8})`;
+          ctx.strokeStyle = `rgba(197,180,255,${a * 0.85})`;
           ctx.lineWidth = 0.8;
           ctx.beginPath();
           ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
@@ -116,7 +116,7 @@ export default function CtaStarfall({
     <section ref={section} className={cn('relative isolate overflow-hidden bg-ink py-40', className)} {...rest}>
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-[-8%] -z-10 h-[75%] [mask-image:linear-gradient(to_bottom,transparent,black_35%)] w-[120%] -translate-x-1/2 rounded-[100%] bg-[radial-gradient(closest-side,rgba(255,45,111,0.55),rgba(255,45,111,0.12)_55%,transparent)] blur-2xl"
+        className="pointer-events-none absolute left-1/2 top-[-8%] -z-10 h-[75%] [mask-image:linear-gradient(to_bottom,transparent,black_35%)] w-[120%] -translate-x-1/2 rounded-[100%] bg-[radial-gradient(closest-side,rgba(185,164,255,0.5),rgba(127,214,255,0.14)_55%,transparent)] blur-2xl"
       />
       <canvas ref={canvas} aria-hidden className="pointer-events-none absolute inset-0 -z-10" />
       <div className="relative mx-auto flex max-w-4xl flex-col items-center px-6 text-center">

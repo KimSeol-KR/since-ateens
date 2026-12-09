@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { Cherry } from '@/components/Layout';
+import { BrandMark } from '@/components/BrandMark';
 import { CLOCKS, GROUP, NAV, POPUP } from '@/data';
 import { prefersReducedMotion } from '@/lib/utils';
 
@@ -44,10 +44,10 @@ function Newsletter() {
   };
   return (
     <form onSubmit={submit} noValidate className="w-full max-w-sm">
-      <p className="label mb-2 text-center">Join the fizz club for the latest news</p>
+      <p className="label mb-2 text-center">Join the glitter club for the latest news</p>
       {state === 'done' ? (
         <p className="border border-white/80 px-3 py-3 text-center text-[13px]" role="status">
-          🍒 구독 신청이 접수되었습니다 — {email}
+          ✨ 구독 신청이 접수되었습니다 — {email}
           <span className="block text-[11px] text-white/50">(포트폴리오 데모: 실제로 발송되지 않습니다)</span>
         </p>
       ) : (
@@ -106,7 +106,7 @@ export default function Footer() {
 
   return (
     <footer id="contact" ref={root} className="relative z-[3] flex min-h-[100svh] flex-col justify-between overflow-hidden border-t border-white/15 bg-ink px-4 pb-6 pt-10 md:px-10">
-      <div className="pointer-events-none absolute inset-x-0 bottom-[-30%] h-[70%] bg-[radial-gradient(50%_50%_at_50%_100%,rgba(255,45,111,0.35),transparent)]" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-[-30%] h-[70%] bg-[radial-gradient(50%_50%_at_50%_100%,rgba(185,164,255,0.34),transparent)]" />
 
       <div className="relative flex justify-between gap-6">
         <ul className="space-y-0.5">
@@ -138,8 +138,8 @@ export default function Footer() {
                   {w}
                 </span>
                 {i === 0 && (
-                  <span data-fw className="inline-block text-cherry">
-                    <Cherry className="h-[6vw] w-[6vw] drop-shadow-[0_0_16px_rgba(255,45,111,0.8)] md:h-[4.6vw] md:w-[4.6vw]" />
+                  <span data-fw className="inline-flex items-center justify-center">
+                    <BrandMark className="h-[7vw] w-[7vw] drop-shadow-[0_0_20px_rgba(197,180,255,0.8)] md:h-[5.4vw] md:w-[5.4vw]" />
                   </span>
                 )}
               </span>

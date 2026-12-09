@@ -66,7 +66,7 @@ export default function SlidingTabs({ items, defaultValue, value, onValueChange,
       onFocus={(e) => moveTo((e.target as HTMLElement).closest('[data-tab]'))}
       {...rest}
     >
-      <span ref={pill} aria-hidden className="pointer-events-none absolute left-0 top-0 rounded-full bg-cherry opacity-0" />
+      <span ref={pill} aria-hidden className="pointer-events-none absolute left-0 top-0 rounded-full bg-glitter-deep opacity-0" />
       {items.map((it) => {
         const Comp = Tag(it);
         const isActive = it.value === active;

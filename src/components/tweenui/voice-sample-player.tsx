@@ -104,8 +104,8 @@ export default function VoiceSamplePlayer({
       ref={root}
       className={cn('flex w-full items-center gap-3 rounded-full border border-white/25 bg-white/[0.03] p-2 pr-2.5', className)}
     >
-      <div className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-full bg-cherry text-sm font-semibold">
-        {avatar ? <img src={avatar} alt={avatarAlt ?? name} className="h-full w-full object-cover" /> : initials}
+      <div className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-full bg-glitter-deep text-sm font-semibold">
+        {avatar ? <img src={avatar} alt={avatarAlt ?? name} className="h-full w-full object-cover object-[50%_20%]" /> : initials}
       </div>
       <div className="relative h-11 min-w-0 flex-1 overflow-hidden">
         <div ref={label} className="absolute inset-0 flex flex-col justify-center">
@@ -116,7 +116,7 @@ export default function VoiceSamplePlayer({
           {Array.from({ length: BARS }, (_, i) => (
             <span
               key={i}
-              className="h-7 flex-1 origin-center scale-y-[0.25] rounded-full bg-gradient-to-t from-cherry to-bubble"
+              className="h-7 flex-1 origin-center scale-y-[0.25] rounded-full bg-gradient-to-t from-glitter-deep via-glitter to-prism"
             />
           ))}
         </div>

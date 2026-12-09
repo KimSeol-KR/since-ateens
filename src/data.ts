@@ -12,18 +12,19 @@ import gwiyeonPhoto from '@/assets/members/gwiyeon.webp';
 import seulbiPhoto from '@/assets/members/seulbi.webp';
 import glitterConcept from '@/assets/albums/glitter-concept.jpg';
 import glitterTracklist from '@/assets/albums/glitter-tracklist.webp';
+import whiteCastlePhoto from '@/assets/white-castle.webp';
 
 export const GROUP = {
   name: 'SINCE A-TEENs',
   nameKr: '신스에이틴즈',
-  stylized: 'SYNSETEENS',
+  stylized: 'SINCEATEENS',
   instagram: 'https://www.instagram.com/since_ateens_official/',
   handle: '@since_ateens_official',
   debut: '2026-11-11T18:00:00+09:00',
-  tagline: 'unwrap the fizz you hold',
+  tagline: 'shine brighter than yesterday',
   mission:
-    'Like a cherry scent bursting open, a moment to fill your senses. Sweet on the tongue, sharp on the finish — this is where it starts.',
-  missionKr: '톡 터지는 체리 향처럼, 너의 감각을 채울 순간.',
+    'Shine brighter than yesterday. A prism of light unfolding in every glance — select the moment that makes you glitter.',
+  missionKr: '어제보다 더 눈부시게 빛나는 순간, 지금 너만의 빛을 선택해.',
 };
 
 export const NAV = [
@@ -196,6 +197,13 @@ export const NEWS: {
   body: string;
 }[] = [
   {
+    date: 'Dec. 2026',
+    tag: 'event',
+    title: 'SINCEATEENS × WHITE CASTLE Room Cafe',
+    excerpt: '반짝이는 매력의 신스에이틴즈가 감성적인 휴식 공간 화이트캐슬 룸카페의 새로운 홍보모델로 함께합니다! 🏰💕',
+    body: '🤍 SINCEATEENS × WHITE CASTLE 🤍\n\n✨ 신스에이틴즈, 화이트캐슬의 새로운 홍보모델로 함께합니다!\n\n반짝이는 매력으로 사랑받는 신스에이틴즈가 감성적인 휴식 공간 화이트캐슬 룸카페의 홍보모델로 발탁되었습니다! 🏰💕\n\n친구들과 편안하게 쉬고, 즐거운 추억을 만들 수 있는 특별한 공간 화이트캐슬!\n여러분의 특별한 하루, 화이트캐슬에서 함께해요!\n\nSINCEATEENS with WHITE CASTLE\nA little break, a lovely memory. ✨\n\n#신스에이틴즈 #SINCEATEENS #화이트캐슬 #화이트캐슬룸카페 #인천룸카페',
+  },
+  {
     date: 'Nov. 29, 2026',
     tag: 'release',
     title: '2nd Mini Album [GLITTER] — Tracklist & Concept Photo',
@@ -278,14 +286,21 @@ export const POPUP = {
 };
 
 export const LETTER = {
-  greeting: 'Dear.',
-  headline: ['With SYNSETEENS,', 'unwrap the fizz you hold'],
+  eyebrow: 'SINCEATEENS × WHITE CASTLE',
+  greeting: 'Now, at White Castle ♡',
+  headline: ['A little break,', 'a lovely memory.'],
+  image: whiteCastlePhoto,
+  imageAlt: 'SINCEATEENS × WHITE CASTLE 룸카페 홍보모델 포스터',
   body: [
-    'A sweet invitation from our sparkling world.',
-    'We are looking for someone to join our dreamy fizz.',
-    'Take a sip, find your true self',
-    'with the magic of Cherry Coke.',
+    '신스에이틴즈가 감성적인 휴식 공간 화이트캐슬 룸카페의 새로운 홍보모델로 함께합니다! 🏰💕',
+    '친구들과 편안하게 쉬고, 즐거운 추억을 만들 수 있는 특별한 공간 화이트캐슬.',
+    '앞으로 신스에이틴즈와 화이트캐슬이 함께 만들어 갈 새로운 모습에도 많은 관심과 사랑 부탁드립니다.',
+    '여러분의 특별한 하루, 지금 바로 화이트캐슬에서 함께해요. ✨',
   ],
+  tags: ['#신스에이틴즈', '#화이트캐슬', '#화이트캐슬룸카페', '#인천룸카페'],
+  ctaLabel: 'Visit White Castle post',
+  ctaHref: 'https://www.instagram.com/p/Dgb4rj8TJZs/',
+  signature: '— SINCEATEENS with WHITE CASTLE',
 };
 
 export const CLOCKS = [

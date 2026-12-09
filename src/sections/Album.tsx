@@ -3,7 +3,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import Bottle from '@/components/Bottle';
-import { Cherry, Frame, SectionHead } from '@/components/Layout';
+import { BrandMark } from '@/components/BrandMark';
+import { Frame, SectionHead } from '@/components/Layout';
 import ImageFanSlider from '@/components/tweenui/image-fan-slider';
 import NumberCounter from '@/components/tweenui/number-counter';
 import RollLink from '@/components/RollLink';
@@ -194,13 +195,13 @@ export default function Album() {
       {/* 숫자 카운터 */}
       <Frame className="relative z-[2] mt-24 md:mt-32">
         <div className="col-span-2 mb-8 md:col-span-2 md:mb-0">
-          <Cherry className="h-8 w-8 text-cherry" />
+          <BrandMark className="h-10 w-10 drop-shadow-[0_0_12px_rgba(197,180,255,0.65)]" />
           <p className="label mt-3 text-white/50">Since debut</p>
         </div>
         {[...STATS.slice(0, 3), { value: day, label: 'Days since debut', suffix: '', prefix: 'D+' }].map((s, i) => (
           <div key={s.label} className={i % 2 ? 'mb-8 pl-2 md:mb-0' : 'mb-8 md:mb-0 md:pl-2'}>
             <p className="wide flex items-baseline text-6xl font-bold leading-none md:text-7xl">
-              {'prefix' in s && <span className="mr-1 text-3xl text-cherry">{s.prefix}</span>}
+              {'prefix' in s && <span className="mr-1 text-3xl text-glitter">{s.prefix}</span>}
               <NumberCounter value={s.value} delay={i * 0.12} format={{ minimumIntegerDigits: 2 }} />
             </p>
             <p className="label mt-3 text-white/60">{s.label}</p>
@@ -217,7 +218,7 @@ export default function Album() {
             <br />
             Brighter,
             <br />
-            <span className="text-bubble">Glitter.</span>
+            <span className="text-glitter">Glitter.</span>
           </h3>
           <p className="mt-4 font-kr text-[15px] leading-relaxed text-white/70">
             4인 체제로 선보이는 [GLITTER] 단체·멤버별 컨셉 포토와 트랙리스트. 마우스를 올리면 멈추고, 카드를 누르면 해당 컷으로 넘어갑니다.

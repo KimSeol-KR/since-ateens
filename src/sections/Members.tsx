@@ -63,7 +63,7 @@ export default function Members() {
                   <span className="ml-2 font-kr text-sm text-white/50 xl:text-base">{m.name}</span>
                 </span>
                 <div className="flex items-center gap-1.5">
-                  {m.isNew && <span className="chip !border-cherry bg-cherry/20 text-bubble">New</span>}
+                  {m.isNew && <span className="chip !border-glitter bg-glitter-deep/30 text-prism">New</span>}
                   <span className="chip">{m.code}</span>
                 </div>
               </div>

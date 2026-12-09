@@ -118,7 +118,7 @@ export default function FlipCard({
         {/* back */}
         <div
           ref={back}
-          className="absolute inset-0 flex flex-col justify-between overflow-hidden border border-white/80 bg-cherry p-5 text-white [backface-visibility:hidden] [transform:rotateY(180deg)]"
+          className="absolute inset-0 flex flex-col justify-between overflow-hidden border border-white/80 bg-gradient-to-br from-[#4e39a8] via-[#755bd1] to-[#a95ea3] p-5 text-white [backface-visibility:hidden] [transform:rotateY(180deg)]"
         >
           <div>
             <span data-stagger className="label block">
@@ -149,7 +149,7 @@ export default function FlipCard({
                 target="_blank"
                 rel="noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="label inline-flex border border-white px-3 py-2 transition-colors hover:bg-white hover:text-cherry"
+                className="label inline-flex border border-white px-3 py-2 transition-colors hover:bg-white hover:text-[#4e39a8]"
               >
                 {ctaText} ↗
               </a>

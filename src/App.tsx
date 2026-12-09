@@ -62,12 +62,12 @@ export default function App() {
             <>
               Fans or friends,
               <br />
-              open the bottle and
+              select your light and
               <br />
-              <span className="text-bubble">let’s make it sparkle</span>
+              <span className="text-glitter">let’s shine brighter</span>
             </>
           }
-          description="멤버들의 새로운 시작을 함께 응원해 주세요! 여러분의 많은 관심과 사랑 부탁드립니다. 💗"
+          description="어제보다 더 눈부시게 빛날 신스에이틴즈의 새로운 시작을 함께 응원해 주세요! ✨"
           action={{ label: `Listen to ${ALBUM.title}`, onClick: () => document.getElementById('album')?.scrollIntoView({ behavior: 'smooth' }) }}
         >
           <a href={GROUP.instagram} target="_blank" rel="noreferrer" className="label mt-5 text-white/60 hover:text-white">

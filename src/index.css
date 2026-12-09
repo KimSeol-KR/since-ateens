@@ -8,7 +8,10 @@
   --color-bubble: #ffb8db;
   --color-fizz: #7fd6ff;
   --color-lilac: #e5b8ff;
-  --color-paper: #f3ebe2;
+  --color-glitter: #c5b4ff;
+  --color-glitter-deep: #7a5ee0;
+  --color-prism: #efe8ff;
+  --color-paper: #f6f1fa;
   --color-line: rgb(255 255 255 / 0.13);
 
   --font-sans: 'Inter Tight', 'IBM Plex Sans KR', system-ui, sans-serif;
@@ -68,17 +71,17 @@
     font-family: var(--font-display);
     font-stretch: 78%;
   }
-  /* 크롬/홀로그램 글자 — DENMU의 유리 워드마크를 핑크·블루 톤으로 */
+  /* 크롬/홀로그램 글자 — 2집 [GLITTER] 실버·라벤더 크리스탈 톤 */
   .chrome-text {
     background: linear-gradient(
       100deg,
       #ffffff 0%,
-      #ffd2e8 18%,
-      #ff4f8b 34%,
-      #ffffff 46%,
-      #8fdcff 60%,
-      #ffffff 72%,
-      #ff9cc7 88%,
+      #e6dcff 18%,
+      #b9a4ff 34%,
+      #ffffff 48%,
+      #9adfff 62%,
+      #ffffff 74%,
+      #f2b8e8 88%,
       #ffffff 100%
     );
     background-size: 220% 100%;
@@ -110,8 +113,39 @@ html.has-cursor * {
   }
 }
 
+.glitter-orbit-slow {
+  animation: glitter-breathe 8s ease-in-out infinite;
+}
+.glitter-twinkle-a {
+  animation: glitter-twinkle 3.2s ease-in-out infinite;
+}
+.glitter-twinkle-b {
+  animation: glitter-twinkle 4.4s ease-in-out -1.6s infinite;
+}
+
+@keyframes glitter-breathe {
+  50% {
+    transform: rotate(6deg) scale(1.03);
+  }
+}
+
+@keyframes glitter-twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .chrome-text {
+  .chrome-text,
+  .glitter-orbit-slow,
+  .glitter-twinkle-a,
+  .glitter-twinkle-b {
     animation: none;
   }
   html {

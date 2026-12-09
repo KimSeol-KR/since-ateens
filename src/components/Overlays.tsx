@@ -3,10 +3,10 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { art } from '@/lib/art';
 import { ALBUM } from '@/data';
-import { Cherry } from './Layout';
+import { BrandMark } from './BrandMark';
 import { prefersReducedMotion } from '@/lib/utils';
 
-/* ───────────────── Loader: 병뚜껑 따는 인트로 ───────────────── */
+/* ───────────────── Loader: 글리터 엠블럼 인트로 ───────────────── */
 export function Loader({ onDone }: { onDone: () => void }) {
   const root = useRef<HTMLDivElement>(null);
   const num = useRef<HTMLSpanElement>(null);
@@ -27,8 +27,8 @@ export function Loader({ onDone }: { onDone: () => void }) {
           ease: 'power2.inOut',
           onUpdate: () => num.current && (num.current.textContent = String(Math.round(counter.v)).padStart(3, '0')),
         })
-        .to('[data-loader-cherry]', { scale: 1.6, rotate: -18, duration: 0.25, ease: 'back.in(3)' }, '-=0.1')
-        .to('[data-loader-cherry]', { scale: 0, opacity: 0, duration: 0.2 })
+        .to('[data-loader-mark]', { scale: 1.45, rotate: -14, duration: 0.25, ease: 'back.in(3)' }, '-=0.1')
+        .to('[data-loader-mark]', { scale: 0, opacity: 0, duration: 0.2 })
         .add(onDone, '-=0.05')
         .to(root.current, { yPercent: -100, duration: 0.9, ease: 'expo.inOut' }, '<');
     },
@@ -37,14 +37,14 @@ export function Loader({ onDone }: { onDone: () => void }) {
 
   return (
     <div ref={root} className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-6 bg-ink">
-      <span data-loader-cherry className="block">
-        <Cherry className="h-14 w-14 text-cherry" />
+      <span data-loader-mark className="block">
+        <BrandMark className="h-16 w-16 drop-shadow-[0_0_24px_rgba(197,180,255,0.85)]" />
       </span>
       <div className="flex items-baseline gap-3">
         <span ref={num} className="wide text-6xl font-bold tabular-nums">
           000
         </span>
-        <span className="label text-white/50">pssst—</span>
+        <span className="label text-white/50">glitter—</span>
       </div>
       <span className="label text-white/40">Since A-TEENs · {ALBUM.title}</span>
     </div>
@@ -86,7 +86,7 @@ export function Cursor() {
   if (!enabled) return null;
   return (
     <>
-      <div ref={dot} className="pointer-events-none fixed left-0 top-0 z-[90] -ml-1 -mt-1 h-2 w-2 rounded-full bg-cherry mix-blend-screen" />
+      <div ref={dot} className="pointer-events-none fixed left-0 top-0 z-[90] -ml-1 -mt-1 h-2 w-2 rounded-full bg-glitter mix-blend-screen" />
       <div
         ref={ring}
         className="pointer-events-none fixed left-0 top-0 z-[90] -ml-4 -mt-4 h-8 w-8 rounded-full border border-white/70 bg-[radial-gradient(circle_at_35%_30%,rgba(255,255,255,0.5),transparent_45%)] mix-blend-difference"
