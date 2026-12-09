@@ -9,7 +9,12 @@ import { cn, prefersReducedMotion } from '@/lib/utils';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const OFFSETS = ['md:mt-0', 'md:mt-[18vh]', 'md:mt-[36vh]'];
+const OFFSETS = [
+  'sm:mt-0 lg:mt-0',
+  'sm:mt-16 lg:mt-[12vh]',
+  'sm:mt-0 lg:mt-[24vh]',
+  'sm:mt-16 lg:mt-[36vh]',
+];
 
 export default function Members() {
   const root = useRef<HTMLElement>(null);
@@ -21,7 +26,7 @@ export default function Members() {
       gsap.fromTo('[data-big]', { xPercent: 8 }, { xPercent: -18, ease: 'none', scrollTrigger: { trigger: root.current, scrub: true } });
       // 카드마다 다른 속도로 떠오르는 패럴랙스 (DENMU 스태거드 카드)
       gsap.utils.toArray<HTMLElement>('[data-member]').forEach((el, i) => {
-        gsap.from(el, { y: 120 + i * 40, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%' } });
+        gsap.from(el, { y: 100 + i * 32, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%' } });
       });
     },
     { scope: root },
@@ -33,33 +38,38 @@ export default function Members() {
 
       <div aria-hidden className="relative z-[2] whitespace-nowrap">
         <p data-big className="wide outline-text text-[18vw] font-extrabold uppercase leading-[0.85] tracking-tight">
-          Roha · Jeongyun · Gwiyeon ·
+          {MEMBERS.map((m) => m.roman).join(' · ')} ·
         </p>
       </div>
 
-      <Frame className="relative z-[2] mt-14 gap-y-14 md:gap-y-0">
-        {MEMBERS.map((m, i) => (
-          <div key={m.roman} data-member className={cn('col-span-2 md:px-2', OFFSETS[i])}>
-            <FlipCard
-              eyebrow={m.no}
-              title={m.roman}
-              subtitle={m.name}
-              description={m.description}
-              image={memberImage(m)}
-              imageAlt={`${m.name} 프로필`}
-              features={m.features}
-              href={GROUP.instagram}
-              ctaText="Instagram"
-            />
-            <div className="mt-3 flex items-center justify-between gap-2">
-              <span className="text-2xl font-medium tracking-tight">
-                {m.roman.charAt(0) + m.roman.slice(1).toLowerCase()}
-                <span className="ml-2 font-kr text-base text-white/50">{m.name}</span>
-              </span>
-              <span className="chip">{m.code}</span>
+      <Frame className="relative z-[2] mt-14">
+        <div className="col-span-2 grid grid-cols-1 gap-x-4 gap-y-14 sm:grid-cols-2 md:col-span-6 lg:grid-cols-4 lg:gap-y-0">
+          {MEMBERS.map((m, i) => (
+            <div key={m.roman} data-member className={cn(OFFSETS[i % OFFSETS.length])}>
+              <FlipCard
+                eyebrow={m.isNew ? `${m.no} · NEW` : m.no}
+                title={m.roman}
+                subtitle={m.name}
+                description={m.description}
+                image={memberImage(m)}
+                imageAlt={`${m.name} 프로필`}
+                features={m.features}
+                href={m.instagram ?? GROUP.instagram}
+                ctaText="Instagram"
+              />
+              <div className="mt-3 flex items-center justify-between gap-2">
+                <span className="text-xl font-medium tracking-tight xl:text-2xl">
+                  {m.roman.charAt(0) + m.roman.slice(1).toLowerCase()}
+                  <span className="ml-2 font-kr text-sm text-white/50 xl:text-base">{m.name}</span>
+                </span>
+                <div className="flex items-center gap-1.5">
+                  {m.isNew && <span className="chip !border-cherry bg-cherry/20 text-bubble">New</span>}
+                  <span className="chip">{m.code}</span>
+                </div>
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </Frame>
     </section>
   );

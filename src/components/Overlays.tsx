@@ -46,7 +46,7 @@ export function Loader({ onDone }: { onDone: () => void }) {
         </span>
         <span className="label text-white/50">pssst—</span>
       </div>
-      <span className="label text-white/40">Since A-TEENs · Cherry Coke</span>
+      <span className="label text-white/40">Since A-TEENs · {ALBUM.title}</span>
     </div>
   );
 }
@@ -128,7 +128,7 @@ export function ReleaseToast({ show }: { show: boolean }) {
   return (
     <div ref={ref} className="fixed bottom-4 right-4 z-50 flex items-stretch gap-3 rounded-sm bg-[#2a2427]/90 p-2 opacity-0 backdrop-blur md:bottom-6 md:right-6">
       <a href="#album" className="flex items-stretch gap-3">
-        <img src={ALBUM.cover ?? thumb.current} alt="" className="h-14 w-20 object-cover" />
+        <img src={ALBUM.cover ?? thumb.current} alt="" className="h-14 w-20 object-cover object-[50%_20%]" />
         <span className="flex flex-col justify-center pr-6 text-[11px] font-semibold uppercase leading-tight">
           <span>New release</span>
           <span>{ALBUM.title}</span>

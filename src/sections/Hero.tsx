@@ -123,7 +123,7 @@ export default function Hero({ ready }: { ready: boolean }) {
         <div className="flex w-max animate-[marquee_28s_linear_infinite] gap-10 whitespace-nowrap motion-reduce:animate-none">
           {Array.from({ length: 2 }, (_, k) => (
             <div key={k} className="flex gap-10" aria-hidden={k === 1}>
-              {['Cherry Coke', 'Out now', '신스에이틴즈', '1st Mini Album', 'Unwrap the fizz', 'Since A-TEENs', 'Sweet Studio Pop-up 11.13—11.15', 'SYNSETEENS'].map((t) => (
+              {['GLITTER', 'Title · SELECT', '2nd Mini Album', '신스에이틴즈', 'Cherry Coke', 'Since A-TEENs', 'Roha · Jeongyun · Gwiyeon · Seulbi', 'SYNSETEENS'].map((t) => (
                 <span key={t + k} className="wide flex items-center gap-10 text-sm font-bold uppercase">
                   {t} <span aria-hidden>✦</span>
                 </span>

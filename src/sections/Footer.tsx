@@ -125,7 +125,7 @@ export default function Footer() {
               ↗ Instagram {GROUP.handle}
             </a>
           </li>
-          <li className="label text-white/40">#신스에이틴즈 #CherryCoke</li>
+          <li className="label text-white/40">#신스에이틴즈 #GLITTER #CherryCoke</li>
         </ul>
       </div>
 

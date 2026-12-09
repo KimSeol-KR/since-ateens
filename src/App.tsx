@@ -3,7 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { GridLines } from '@/components/Layout';
 import { Cursor, Loader, ReleaseToast } from '@/components/Overlays';
 import CtaStarfall from '@/components/tweenui/cta-starfall';
-import { GROUP, NAV } from '@/data';
+import { ALBUM, GROUP, NAV } from '@/data';
 import Album from '@/sections/Album';
 import Footer from '@/sections/Footer';
 import { Nav, Wordmark } from '@/sections/Header';
@@ -68,7 +68,7 @@ export default function App() {
             </>
           }
           description="멤버들의 새로운 시작을 함께 응원해 주세요! 여러분의 많은 관심과 사랑 부탁드립니다. 💗"
-          action={{ label: 'Listen to Cherry Coke', onClick: () => document.getElementById('album')?.scrollIntoView({ behavior: 'smooth' }) }}
+          action={{ label: `Listen to ${ALBUM.title}`, onClick: () => document.getElementById('album')?.scrollIntoView({ behavior: 'smooth' }) }}
         >
           <a href={GROUP.instagram} target="_blank" rel="noreferrer" className="label mt-5 text-white/60 hover:text-white">
             or follow {GROUP.handle} ↗

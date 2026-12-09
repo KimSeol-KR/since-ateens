@@ -7,15 +7,24 @@ import { Cherry, Frame, SectionHead } from '@/components/Layout';
 import ImageFanSlider from '@/components/tweenui/image-fan-slider';
 import NumberCounter from '@/components/tweenui/number-counter';
 import RollLink from '@/components/RollLink';
+import SlidingTabs from '@/components/tweenui/sliding-tabs';
 import VoiceSamplePlayer from '@/components/tweenui/voice-sample-player';
-import { ALBUM, GALLERY, GROUP, STATS } from '@/data';
+import { ALBUMS, GALLERY, GROUP, STATS, type AlbumInfo } from '@/data';
 import { cherryIcon } from '@/lib/art';
 import { prefersReducedMotion } from '@/lib/utils';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-function AlbumCover() {
-  if (ALBUM.cover) return <img src={ALBUM.cover} alt={`${ALBUM.title} 앨범 커버`} className="h-full w-full object-cover" />;
+function AlbumCover({ album }: { album: AlbumInfo }) {
+  if (album.cover) {
+    return (
+      <img
+        src={album.cover}
+        alt={`${album.title} 앨범 컨셉 포토`}
+        className="h-full w-full object-cover object-[50%_20%]"
+      />
+    );
+  }
   return (
     <div className="relative h-full w-full overflow-hidden bg-[radial-gradient(120%_90%_at_50%_0%,#ffd3e8_0%,#ff7fb4_28%,#2b6cff_70%,#0b1440_100%)]">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(255,255,255,0.55),transparent_35%)]" />
@@ -35,16 +44,21 @@ function AlbumCover() {
         <Bottle className="h-[82%] w-auto drop-shadow-[0_20px_40px_rgba(30,0,40,0.5)]" />
       </div>
       <p className="absolute left-1/2 top-[8%] -translate-x-1/2 whitespace-nowrap font-serif text-[clamp(2.5rem,7vw,6rem)] italic leading-none text-white [text-shadow:0_4px_30px_rgba(255,45,111,0.6)]">
-        Cherry Coke
+        {album.title}
       </p>
       <span className="label absolute right-4 top-4 text-white/80">{GROUP.stylized}</span>
     </div>
   );
 }
 
+const ALBUM_TABS = ALBUMS.map((a) => ({ value: a.id, label: `${a.title} · ${a.kind.split(' ')[0]}` }));
+
 export default function Album() {
   const root = useRef<HTMLElement>(null);
+  const [albumId, setAlbumId] = useState(ALBUMS[0].id);
   const [playing, setPlaying] = useState<string | null>(null);
+  const album = useMemo(() => ALBUMS.find((a) => a.id === albumId) ?? ALBUMS[0], [albumId]);
+  const titleTrack = album.tracks.find((t) => t.isTitle) ?? album.tracks[0];
   const day = useMemo(() => Math.max(1, Math.floor((Date.now() - new Date(GROUP.debut).getTime()) / 86_400_000) + 1), []);
 
   useGSAP(
@@ -80,55 +94,99 @@ export default function Album() {
 
   return (
     <section id="album" ref={root} className="relative">
-      <SectionHead index="01" title="Discography" kr="디스코그래피" right={`${ALBUM.tracks.length} tracks · out now`} />
+      <SectionHead
+        index="01"
+        title="Discography"
+        kr="디스코그래피"
+        right={`${ALBUMS.length} releases · ${album.tracks.length} tracks`}
+      />
+
+      {/* 앨범 선택 탭 */}
+      <Frame className="relative z-[2] mb-8">
+        <div className="col-span-2 flex flex-wrap items-center justify-between gap-4 md:col-span-6">
+          <SlidingTabs
+            items={ALBUM_TABS}
+            value={albumId}
+            onValueChange={(v) => {
+              setAlbumId(v);
+              setPlaying(null);
+            }}
+          />
+          <div className="flex flex-wrap items-center gap-3">
+            {album.conceptPost && (
+              <a
+                href={album.conceptPost}
+                target="_blank"
+                rel="noreferrer"
+                className="label border-b border-white/50 pb-0.5 text-white/70 hover:border-bubble hover:text-bubble"
+              >
+                Concept photo ↗
+              </a>
+            )}
+            {album.tracklistPost && (
+              <a
+                href={album.tracklistPost}
+                target="_blank"
+                rel="noreferrer"
+                className="label border-b border-white/50 pb-0.5 text-white/70 hover:border-bubble hover:text-bubble"
+              >
+                Tracklist ↗
+              </a>
+            )}
+          </div>
+        </div>
+      </Frame>
 
       <Frame className="relative z-[2] gap-y-10">
         {/* 대형 앨범 카드 */}
         <article data-card className="group relative col-span-2 aspect-[4/5] overflow-hidden md:col-span-4 md:aspect-[16/11]">
           <div data-parallax className="absolute inset-0">
-            <AlbumCover />
+            <AlbumCover album={album} />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
           <div className="absolute bottom-0 left-0 p-4 md:p-6">
-            <h2 className="text-4xl font-medium tracking-tight md:text-5xl">{ALBUM.title}</h2>
+            <h2 className="text-4xl font-medium tracking-tight md:text-5xl">{album.title}</h2>
             <div className="mt-3 flex flex-wrap items-center gap-2">
-              <span className="label">{ALBUM.code}</span>
-              <span className="chip">{ALBUM.kind}</span>
-              <span className="chip">{ALBUM.release}</span>
+              <span className="label">{album.code}</span>
+              <span className="chip">{album.kind}</span>
+              <span className="chip">{album.release}</span>
             </div>
           </div>
         </article>
 
         {/* 트랙리스트 */}
-        <div className="col-span-2 flex flex-col gap-6 md:col-start-5 md:mt-[22vh] md:pl-4">
+        <div className="col-span-2 flex flex-col justify-end gap-6 md:col-start-5 md:pl-4">
           <div data-rise>
-            <span className="label text-white/50">Tracklist</span>
+            <span className="label text-white/50">Tracklist · {album.tracks.length} tracks</span>
             <div className="mt-3 flex flex-col gap-2">
-              {ALBUM.tracks.map((t) => (
-                <VoiceSamplePlayer
-                  key={t.no}
-                  name={`${t.no}  ${t.title}`}
-                  description={t.note}
-                  src={t.src}
-                  avatar={ALBUM.cover ?? cherryIcon}
-                  avatarAlt=""
-                  playing={playing === t.no}
-                  onPlayingChange={(p) => setPlaying(p ? t.no : null)}
-                />
-              ))}
+              {album.tracks.map((t) => {
+                const trackKey = `${album.id}-${t.no}`;
+                return (
+                  <VoiceSamplePlayer
+                    key={trackKey}
+                    name={`${t.no}  ${t.title}`}
+                    description={t.note}
+                    src={t.src}
+                    avatar={album.cover ?? cherryIcon}
+                    avatarAlt=""
+                    playing={playing === trackKey}
+                    onPlayingChange={(p) => setPlaying(p ? trackKey : null)}
+                  />
+                );
+              })}
             </div>
             <p className="mt-2 text-[11px] text-white/40">* 음원 파일은 public/audio 에 추가하면 실제로 재생됩니다.</p>
           </div>
           <dl data-rise className="grid grid-cols-[88px_1fr] gap-y-1.5 border-t border-white/20 pt-4 text-[13px]">
             <dt className="label text-white/50">Album</dt>
-            <dd>{ALBUM.credit}</dd>
+            <dd>{album.credit}</dd>
             <dt className="label text-white/50">Release</dt>
-            <dd>{ALBUM.releaseFull}</dd>
+            <dd>{album.releaseFull}</dd>
             <dt className="label text-white/50">Title</dt>
-            <dd>{ALBUM.tracks[0].title}</dd>
+            <dd>{titleTrack.title}</dd>
           </dl>
           <p data-rise className="font-kr text-[15px] leading-relaxed text-white/75">
-            {ALBUM.blurb}
+            {album.blurb}
           </p>
         </div>
       </Frame>
@@ -155,14 +213,14 @@ export default function Album() {
         <div className="col-span-2 md:pr-6">
           <span className="label text-white/50">Concept photo</span>
           <h3 className="condensed mt-3 text-5xl font-semibold uppercase leading-[0.95]">
-            Black,
+            Shine
             <br />
-            White,
+            Brighter,
             <br />
-            <span className="text-bubble">Cherry.</span>
+            <span className="text-bubble">Glitter.</span>
           </h3>
           <p className="mt-4 font-kr text-[15px] leading-relaxed text-white/70">
-            블랙 스테이지와 화이트 스테이지, 그리고 체리빛 티저까지. 마우스를 올리면 멈추고, 카드를 누르면 해당 컷으로 넘어갑니다.
+            4인 체제로 선보이는 [GLITTER] 단체·멤버별 컨셉 포토와 트랙리스트. 마우스를 올리면 멈추고, 카드를 누르면 해당 컷으로 넘어갑니다.
           </p>
         </div>
         <div className="col-span-2 md:col-span-4">

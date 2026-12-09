@@ -110,7 +110,7 @@ export default function FlipCard({
           <div className="relative flex h-full flex-col justify-between p-5">
             <span className="label">{eyebrow}</span>
             <div>
-              <h3 className="wide text-3xl font-bold uppercase leading-none tracking-tight">{title}</h3>
+              <h3 className="wide text-2xl font-bold uppercase leading-none tracking-tight xl:text-3xl">{title}</h3>
               {subtitle && <p className="mt-2 text-sm text-white/80">{subtitle}</p>}
             </div>
           </div>
@@ -124,7 +124,7 @@ export default function FlipCard({
             <span data-stagger className="label block">
               {eyebrow}
             </span>
-            <h3 data-stagger className="wide mt-3 text-3xl font-bold uppercase leading-none">
+            <h3 data-stagger className="wide mt-3 text-2xl font-bold uppercase leading-none xl:text-3xl">
               {title}
             </h3>
             {description && (

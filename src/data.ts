@@ -6,9 +6,12 @@
  * 생성형 플레이스홀더 대신 실제 사진이 들어간다. (빌드 시 번들에 포함됨)
  */
 import { art } from '@/lib/art';
-import rohaPhoto from '@/assets/members/roha.png';
-import jeongyunPhoto from '@/assets/members/jeongyun.png';
-import gwiyeonPhoto from '@/assets/members/gwiyeon.png';
+import rohaPhoto from '@/assets/members/roha.webp';
+import jeongyunPhoto from '@/assets/members/jeongyun.webp';
+import gwiyeonPhoto from '@/assets/members/gwiyeon.webp';
+import seulbiPhoto from '@/assets/members/seulbi.webp';
+import glitterConcept from '@/assets/albums/glitter-concept.jpg';
+import glitterTracklist from '@/assets/albums/glitter-tracklist.webp';
 
 export const GROUP = {
   name: 'SINCE A-TEENs',
@@ -32,30 +35,81 @@ export const NAV = [
   { id: 'contact', label: 'Contact' },
 ] as const;
 
-export const ALBUM = {
-  title: 'Cherry Coke',
-  kind: '1st Mini Album',
-  code: 'SATN-CC1-1111',
-  release: 'Nov. 11, 2026',
-  releaseFull: '2026.11.11 (WED) 6PM KST',
-  credit: 'SYNSETEENS 1st Mini Album [Cherry Coke]',
-  blurb: '달콤하면서도 톡 쏘는 매력을 담은 첫 번째 미니 앨범. 지금 바로 각종 음원 사이트에서 만나보세요.',
-  cover: undefined as string | undefined, // 예: '/images/cherry-coke-cover.jpg'
-  tracks: [
-    {
-      no: '01',
-      title: 'Cherry Coke',
-      note: 'Title track',
-      src: undefined as string | undefined, // 예: '/audio/cherry-coke.mp3' — 없으면 애니메이션만 재생
-    },
-    { no: '02', title: 'Cherry Coke (Inst.)', note: 'Instrumental', src: undefined as string | undefined },
-  ],
+export type AlbumTrack = {
+  no: string;
+  title: string;
+  note: string;
+  isTitle?: boolean;
+  src?: string;
 };
+
+export type AlbumInfo = {
+  id: string;
+  title: string;
+  kind: string;
+  code: string;
+  release: string;
+  releaseFull: string;
+  credit: string;
+  blurb: string;
+  cover?: string;
+  conceptPost?: string;
+  tracklistPost?: string;
+  tracks: AlbumTrack[];
+};
+
+export const ALBUMS: AlbumInfo[] = [
+  {
+    id: 'glitter',
+    title: 'GLITTER',
+    kind: '2nd Mini Album',
+    code: 'SATN-GL2-1129',
+    release: 'Nov. 29, 2026',
+    releaseFull: '2026.11.29 (SUN) 6PM KST',
+    credit: 'SINCEATEENS 2nd Mini Album [GLITTER]',
+    blurb:
+      '어제보다 더 눈부시게 빛나는 순간 — Shine brighter than yesterday. 신규 멤버 슬비와 함께 4인 체제로 선보이는 두 번째 미니 앨범 [GLITTER].',
+    cover: glitterConcept,
+    conceptPost: 'https://www.instagram.com/p/DfupLp1sega/',
+    tracklistPost: 'https://www.instagram.com/p/DgHFf4szeUE/',
+    tracks: [
+      { no: '01', title: 'GOLDEN GLOW', note: 'Track 01', src: undefined },
+      { no: '02', title: 'SELECT', note: 'Title track', isTitle: true, src: undefined },
+      { no: '03', title: 'RUSH', note: 'Track 03', src: undefined },
+      { no: '04', title: 'CLOUD NINE', note: 'Track 04', src: undefined },
+      { no: '05', title: 'OFF THE RADAR', note: 'Track 05', src: undefined },
+    ],
+  },
+  {
+    id: 'cherry-coke',
+    title: 'Cherry Coke',
+    kind: '1st Mini Album',
+    code: 'SATN-CC1-1111',
+    release: 'Nov. 11, 2026',
+    releaseFull: '2026.11.11 (WED) 6PM KST',
+    credit: 'SYNSETEENS 1st Mini Album [Cherry Coke]',
+    blurb: '달콤하면서도 톡 쏘는 매력을 담은 첫 번째 미니 앨범. 지금 바로 각종 음원 사이트에서 만나보세요.',
+    cover: undefined,
+    tracks: [
+      {
+        no: '01',
+        title: 'Cherry Coke',
+        note: 'Title track',
+        isTitle: true,
+        src: undefined, // 예: '/audio/cherry-coke.mp3' — 없으면 애니메이션만 재생
+      },
+      { no: '02', title: 'Cherry Coke (Inst.)', note: 'Instrumental', src: undefined },
+    ],
+  },
+];
+
+/** Hero · ReleaseToast 등 최신 릴리즈 표시용 */
+export const ALBUM = ALBUMS[0];
 
 export const STATS = [
   { value: 1, label: 'Music show win', suffix: '' },
-  { value: 2, label: 'Stages complete', suffix: '' },
-  { value: 3, label: 'Members', suffix: '' },
+  { value: 2, label: 'Mini albums', suffix: '' },
+  { value: 4, label: 'Members', suffix: '' },
   { value: 3, label: 'Pop-up days', suffix: '' },
 ];
 
@@ -65,7 +119,9 @@ type Member = {
   roman: string;
   code: string;
   photo?: string;
-  palette: 'cherry' | 'fizz' | 'lilac';
+  instagram?: string;
+  isNew?: boolean;
+  palette: 'cherry' | 'fizz' | 'lilac' | 'milk';
   description: string;
   features: string[];
 };
@@ -77,9 +133,10 @@ export const MEMBERS: Member[] = [
     roman: 'ROHA',
     code: 'SATN-M01',
     photo: rohaPhoto,
+    instagram: 'https://www.instagram.com/p/DfuL4IQMce-/',
     palette: 'cherry',
-    description: 'SINCE A-TEENs의 첫 번째 버블. 무대 위 첫 소절을 여는 체리 레드의 에너지.',
-    features: ['Cherry Coke', 'Debut 2026.11.11', '#로하'],
+    description: 'SINCE A-TEENs의 첫 번째 빛. 깊고 선명한 눈빛으로 무대의 시작을 여는 시그니처 에너지.',
+    features: ['2nd Mini [GLITTER]', 'Debut 2026.11.11', '#로하'],
   },
   {
     no: '(02)',
@@ -87,9 +144,10 @@ export const MEMBERS: Member[] = [
     roman: 'JEONGYUN',
     code: 'SATN-M02',
     photo: jeongyunPhoto,
+    instagram: 'https://www.instagram.com/p/DfuMCepMlRE/',
     palette: 'fizz',
-    description: 'SINCE A-TEENs의 두 번째 버블. 차갑게 톡 쏘는 블루 피즈 같은 존재감.',
-    features: ['Cherry Coke', 'Debut 2026.11.11', '#정윤'],
+    description: 'SINCE A-TEENs의 두 번째 빛. 차갑게 반짝이는 크리스탈처럼 맑고 톡 쏘는 존재감.',
+    features: ['2nd Mini [GLITTER]', 'Debut 2026.11.11', '#정윤'],
   },
   {
     no: '(03)',
@@ -97,9 +155,22 @@ export const MEMBERS: Member[] = [
     roman: 'GWIYEON',
     code: 'SATN-M03',
     photo: gwiyeonPhoto,
+    instagram: 'https://www.instagram.com/p/DfuMKNgMBOq/',
     palette: 'lilac',
-    description: 'SINCE A-TEENs의 세 번째 버블. 핑크빛 거품처럼 달콤하게 번지는 무드.',
-    features: ['Cherry Coke', 'Debut 2026.11.11', '#귀연'],
+    description: 'SINCE A-TEENs의 세 번째 빛. 몽환적인 글리터처럼 부드럽게 스며드는 우아한 무드.',
+    features: ['2nd Mini [GLITTER]', 'Debut 2026.11.11', '#귀연'],
+  },
+  {
+    no: '(04)',
+    name: '슬비',
+    roman: 'SEULBI',
+    code: 'SATN-M04',
+    photo: seulbiPhoto,
+    instagram: 'https://www.instagram.com/p/DfuMUx-McP0/',
+    isNew: true,
+    palette: 'milk',
+    description: '신스에이틴즈에 새롭게 합류한 빛나는 보석. 밝은 에너지와 아름다운 목소리로 팀에 새로운 반짝임을 더한다.',
+    features: ['New Member', '2nd Mini [GLITTER]', '#슬비'],
   },
 ];
 
@@ -107,11 +178,12 @@ export const memberImage = (m: Member) =>
   m.photo ?? art({ title: m.roman, sub: m.code, palette: m.palette, big: m.name, labels: false });
 
 export const GALLERY = [
-  { src: art({ title: 'Black Stage', sub: 'Stage 02 · Complete', palette: 'noir', w: 800, h: 1000 }), alt: '블랙 무대 의상 컨셉' },
-  { src: art({ title: 'Teaser', sub: 'Cherry Coke · Coming soon', palette: 'fizz', w: 800, h: 1000 }), alt: '체리콕 병 티저' },
-  { src: art({ title: 'Invitation', sub: 'Dear. With SYNSETEENS', palette: 'lilac', w: 800, h: 1000 }), alt: '초대장 컨셉 포스터' },
-  { src: art({ title: 'White Stage', sub: 'Music show · 1st win', palette: 'milk', w: 800, h: 1000 }), alt: '화이트 무대 의상 컨셉' },
-  { src: art({ title: 'Trailer', sub: 'Since A-TEENs 🪼', palette: 'cherry', w: 800, h: 1000 }), alt: '트레일러 컨셉' },
+  { src: glitterConcept, alt: '2nd Mini Album [GLITTER] 단체 컨셉 포토' },
+  { src: rohaPhoto, alt: '[GLITTER] 컨셉 포토 — 로하 (ROHA)' },
+  { src: jeongyunPhoto, alt: '[GLITTER] 컨셉 포토 — 정윤 (JEONGYUN)' },
+  { src: gwiyeonPhoto, alt: '[GLITTER] 컨셉 포토 — 귀연 (GWIYEON)' },
+  { src: seulbiPhoto, alt: '[GLITTER] 컨셉 포토 — 슬비 (SEULBI)' },
+  { src: glitterTracklist, alt: '2nd Mini Album [GLITTER] 트랙리스트' },
 ];
 
 export type NewsTag = 'release' | 'stage' | 'event';
@@ -123,6 +195,13 @@ export const NEWS: {
   excerpt: string;
   body: string;
 }[] = [
+  {
+    date: 'Nov. 29, 2026',
+    tag: 'release',
+    title: '2nd Mini Album [GLITTER] — Tracklist & Concept Photo',
+    excerpt: '타이틀곡 SELECT 포함 총 5트랙! 신규 멤버 슬비와 함께하는 4인 체제 컨셉 포토와 트랙리스트를 공개합니다. ✨',
+    body: 'SINCEATEENS 2nd Mini Album [GLITTER]\n✨ 2026.11.29 6PM (KST)\n\nSHINE BRIGHTER THAN YESTERDAY\n신규 멤버 슬비의 합류와 함께 4인 체제로 돌아온 신스에이틴즈의 두 번째 미니 앨범 [GLITTER]!\n\n🎵 TRACKLIST\n01. GOLDEN GLOW\n02. SELECT *TITLE\n03. RUSH\n04. CLOUD NINE\n05. OFF THE RADAR\n\n#SINCEATEENS #신스에이틴즈 #GLITTER #SELECT',
+  },
   {
     date: 'Nov. 13, 2026',
     tag: 'event',
