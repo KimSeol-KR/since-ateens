@@ -36,7 +36,7 @@ export function Wordmark({ ready }: { ready: boolean }) {
 
 export function Nav({ active }: { active: string }) {
   return (
-    <nav aria-label="Primary" className="sticky top-0 z-40 bg-gradient-to-b from-ink/90 via-ink/60 to-transparent backdrop-blur-[2px]">
+    <nav aria-label="Primary" className="sticky top-0 z-40 bg-gradient-to-b from-ink/55 via-ink/45 to-ink/10 backdrop-blur-md border-b border-white/[0.06]">
       <Frame className="!grid-cols-6 overflow-x-auto py-1.5">
         {NAV.map((n) => (
           <div key={n.id} className="min-w-0 px-0.5 md:px-1.5">

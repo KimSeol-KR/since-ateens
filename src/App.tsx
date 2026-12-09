@@ -44,7 +44,11 @@ export default function App() {
       <Loader onDone={() => setReady(true)} />
       <Cursor />
       <GridLines />
-      <header className="relative">
+      <header className="relative z-30 bg-ink/55 backdrop-blur-md">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_120%_at_50%_100%,rgba(185,164,255,0.18),transparent_70%)]"
+        />
         <Wordmark ready={ready} />
       </header>
       <Nav active={active} />
