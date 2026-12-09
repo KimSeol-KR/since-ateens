@@ -27,8 +27,8 @@ export function Loader({ onDone }: { onDone: () => void }) {
           ease: 'power2.inOut',
           onUpdate: () => num.current && (num.current.textContent = String(Math.round(counter.v)).padStart(3, '0')),
         })
-        .to('[data-loader-mark]', { scale: 1.45, rotate: -14, duration: 0.25, ease: 'back.in(3)' }, '-=0.1')
-        .to('[data-loader-mark]', { scale: 0, opacity: 0, duration: 0.2 })
+        .to('[data-loader-mark]', { scale: 1.25, rotate: -10, duration: 0.25, ease: 'back.in(2.2)' }, '-=0.1')
+        .to('[data-loader-mark]', { scale: 0.4, autoAlpha: 0, duration: 0.22, ease: 'power2.in' })
         .add(onDone, '-=0.05')
         .to(root.current, { yPercent: -100, duration: 0.9, ease: 'expo.inOut' }, '<');
     },
@@ -37,8 +37,12 @@ export function Loader({ onDone }: { onDone: () => void }) {
 
   return (
     <div ref={root} className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-6 bg-ink">
-      <span data-loader-mark className="block">
-        <BrandMark className="h-16 w-16 drop-shadow-[0_0_24px_rgba(197,180,255,0.85)]" />
+      <span data-loader-mark className="relative flex h-24 w-24 items-center justify-center">
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(197,180,255,0.4)_0%,rgba(197,180,255,0)_70%)]"
+        />
+        <BrandMark className="relative h-16 w-16" />
       </span>
       <div className="flex items-baseline gap-3">
         <span ref={num} className="wide text-6xl font-bold tabular-nums">

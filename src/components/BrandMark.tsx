@@ -22,22 +22,23 @@ export function BrandMark({ className }: { className?: string }) {
           <stop offset="50%" stopColor="#c5b4ff" stopOpacity="0.85" />
           <stop offset="100%" stopColor="#7c63d6" stopOpacity="0.9" />
         </linearGradient>
+        <radialGradient id={`halo${id}`} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#dcd2ff" stopOpacity="0.38" />
+          <stop offset="55%" stopColor="#a78bfa" stopOpacity="0.12" />
+          <stop offset="100%" stopColor="#a78bfa" stopOpacity="0" />
+        </radialGradient>
         <radialGradient id={`flare${id}`} cx="50%" cy="50%" r="50%">
           <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
           <stop offset="35%" stopColor="#e5dcff" stopOpacity="0.65" />
           <stop offset="100%" stopColor="#a78bfa" stopOpacity="0" />
         </radialGradient>
-        <filter id={`glow${id}`} x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation="2.2" result="b" />
-          <feMerge>
-            <feMergeNode in="b" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
       </defs>
 
+      {/* 부드러운 원형 후광 (SVG filter 미사용으로 변형 시 사각형 잔상 방지) */}
+      <circle cx="60" cy="60" r="56" fill={`url(#halo${id})`} />
+
       {/* A 모노그램 (뒤쪽 레이어 — S와 중앙에서 교차) */}
-      <g filter={`url(#glow${id})`}>
+      <g>
         <path
           d="M84 23 C81 26 75 33 67 48 L52 79 C49 85 46 89 42 91 L56 91 C54 88 55 84 58 78 L65 64 L78 64 L85 82 C87 87 86 90 83 92 L101 92 C97 90 94 86 92 80 L76 37 C79 31 83 26 87 24 Z M68 58 L74 44 L79 58 Z"
           fill={`url(#metal${id})`}
@@ -112,13 +113,15 @@ export function GlitterEmblem({ className }: { className?: string }) {
           <stop offset="45%" stopColor="#d6c8ff" />
           <stop offset="100%" stopColor="#7d64d9" />
         </linearGradient>
-        <filter id={`softGlow${id}`} x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation="12" />
-        </filter>
+        <radialGradient id={`floor${id}`} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#b9a4ff" stopOpacity="0.34" />
+          <stop offset="65%" stopColor="#b9a4ff" stopOpacity="0.1" />
+          <stop offset="100%" stopColor="#b9a4ff" stopOpacity="0" />
+        </radialGradient>
       </defs>
 
       {/* 바닥 & 배면 프리즘 오라 */}
-      <ellipse cx="210" cy="472" rx="145" ry="18" fill="#b9a4ff" opacity="0.28" filter={`url(#softGlow${id})`} />
+      <ellipse cx="210" cy="472" rx="155" ry="24" fill={`url(#floor${id})`} />
       <circle cx="210" cy="245" r="205" fill={`url(#aura${id})`} />
 
       {/* 뒤쪽 궤도 링 */}

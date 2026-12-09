@@ -139,7 +139,7 @@ export default function Footer() {
                 </span>
                 {i === 0 && (
                   <span data-fw className="inline-flex items-center justify-center">
-                    <BrandMark className="h-[7vw] w-[7vw] drop-shadow-[0_0_20px_rgba(197,180,255,0.8)] md:h-[5.4vw] md:w-[5.4vw]" />
+                    <BrandMark className="h-[7vw] w-[7vw] md:h-[5.4vw] md:w-[5.4vw]" />
                   </span>
                 )}
               </span>

@@ -86,7 +86,7 @@ export default function Hero({ ready }: { ready: boolean }) {
         <div className="pointer-events-none absolute inset-x-0 top-[6vh] z-[2] flex justify-center [perspective:1200px]">
           <div ref={emblem} className="[transform-style:preserve-3d]">
             <div data-float>
-              <GlitterEmblem className="h-[56vh] max-h-[760px] w-auto md:h-[72vh] drop-shadow-[0_36px_80px_rgba(167,140,255,0.42)]" />
+              <GlitterEmblem className="h-[56vh] max-h-[760px] w-auto md:h-[72vh]" />
             </div>
           </div>
         </div>

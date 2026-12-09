@@ -22,11 +22,11 @@ export function Wordmark({ ready }: { ready: boolean }) {
   );
 
   return (
-    <h1 ref={ref} className="relative z-[2] -mt-[1.6vw] select-none overflow-hidden px-2 leading-none [perspective:800px]" aria-label="SINCE A-TEENs">
-      <span aria-hidden className="wide flex items-center justify-between whitespace-nowrap text-[8.9vw] font-extrabold uppercase tracking-[-0.02em]">
+    <h1 ref={ref} className="relative z-[2] select-none px-4 pb-2 pt-5 leading-none [perspective:800px] md:px-8 md:pb-3 md:pt-8" aria-label="SINCE A-TEENs">
+      <span aria-hidden className="wide flex items-center justify-between overflow-hidden whitespace-nowrap py-1 text-[8.4vw] font-extrabold uppercase tracking-[-0.02em]">
         <span data-split className="chrome-text inline-block">Since</span>
         <span data-wm-mark className="inline-flex items-center justify-center">
-          <BrandMark className="h-[8.2vw] w-[8.2vw] drop-shadow-[0_0_24px_rgba(197,180,255,0.8)]" />
+          <BrandMark className="h-[7.8vw] w-[7.8vw]" />
         </span>
         <span data-split className="chrome-text inline-block">A–Teens</span>
       </span>

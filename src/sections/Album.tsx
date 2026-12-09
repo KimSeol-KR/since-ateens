@@ -195,7 +195,7 @@ export default function Album() {
       {/* 숫자 카운터 */}
       <Frame className="relative z-[2] mt-24 md:mt-32">
         <div className="col-span-2 mb-8 md:col-span-2 md:mb-0">
-          <BrandMark className="h-10 w-10 drop-shadow-[0_0_12px_rgba(197,180,255,0.65)]" />
+          <BrandMark className="h-10 w-10" />
           <p className="label mt-3 text-white/50">Since debut</p>
         </div>
         {[...STATS.slice(0, 3), { value: day, label: 'Days since debut', suffix: '', prefix: 'D+' }].map((s, i) => (
